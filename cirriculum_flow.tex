@@ -1,0 +1,212 @@
+\documentclass[a4paper, landscape]{article}
+\usepackage[margin=0.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, calc, fit, backgrounds}
+
+% Define colors to match the original diagram
+\definecolor{courseBlue}{RGB}{189, 215, 238}
+\definecolor{courseGreen}{RGB}{226, 240, 217}
+\definecolor{coursePurple}{RGB}{204, 192, 218}
+\definecolor{courseYellow}{RGB}{255, 255, 0}
+\definecolor{courseOrange}{RGB}{248, 203, 173}
+\definecolor{courseGrey}{RGB}{217, 217, 217}
+\definecolor{courseWhite}{RGB}{255, 255, 255}
+
+\begin{document}
+\pagestyle{empty}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.6cm,
+    % Define the standard style for a course node
+    course/.style={
+        rectangle,
+        draw=black,
+        thick,
+        minimum width=3.2cm,
+        minimum height=1.4cm,
+        align=center,
+        font=\sffamily\scriptsize,
+        inner sep=2pt
+    },
+    % Define specific color styles
+    blueC/.style={course, fill=courseBlue},
+    greenC/.style={course, fill=courseGreen},
+    purpleC/.style={course, fill=coursePurple},
+    yellowC/.style={course, fill=courseYellow},
+    orangeC/.style={course, fill=courseOrange},
+    greyC/.style={course, fill=courseGrey},
+    whiteC/.style={course, fill=courseWhite},
+    % Arrow styles
+    arrow/.style={-Stealth, thick, draw=black},
+    dashedarrow/.style={-Stealth, thick, dashed, draw=black},
+    % Header text style
+    header/.style={font=\sffamily\bfseries\small}
+]
+
+% --- Term Headers ---
+\node[header] (t1) {Semester 1};
+\node[header, right=3cm of t1] (t2) {Semester 2};
+\node[header, right=3cm of t2] (t3) {Semester 3};
+\node[header, right=3cm of t3] (t4) {Semester 4};
+\node[header, right=3cm of t4] (t5) {Semester 5};
+\node[header, right=3cm of t5] (t6) {Semester 6};
+\node[header, right=2.5cm of t6] (summer) {Summer};
+\node[header, right=2.5cm of summer] (t7) {Semester 7};
+\node[header, right=3cm of t7] (t8) {Semester 8};
+
+% --- SEMESTER 1 ---
+\node[blueC, below=0.5cm of t1] (comp_prog) {\textbf{010123138} \hfill \textbf{3(2-2-5)} \\ Computer \\ Programming};
+\node[purpleC, below=of comp_prog] (eng1) {\textbf{080103001} \hfill \textbf{3(3-0-6)} \\ English I};
+\node[greenC, below=of eng1] (math1) {\textbf{040203111} \hfill \textbf{3(3-0-6)} \\ Engineering \\ Mathematics I};
+\node[purpleC, below=of math1] (design) {\textbf{080303701} \hfill \textbf{3(3-0-6)} \\ Design Thinking};
+\node[orangeC, below=of design] (gened1) {\textbf{xxxxxxxxx} \hfill \textbf{3(3-0-6)} \\ General Education \\ Elective Courses};
+\node[greenC, below=of gened1] (phys1) {\textbf{040313005} \hfill \textbf{3(3-0-6)} \\ Physics I};
+\node[greenC, below=of phys1] (physlab1) {\textbf{040313006} \hfill \textbf{1(0-2-1)} \\ Physics Laboratory I};
+
+% Footer Credits
+\node[draw, thick, below=0.5cm of physlab1] (c1) {19(17-4-36)};
+
+% --- SEMESTER 2 ---
+\node[blueC] at (comp_prog -| t2) (algo) {\textbf{010123103} \hfill \textbf{3(2-2-5)} \\ Algorithms and Data \\ Structures};
+\node[purpleC] at (eng1 -| t2) (eng2) {\textbf{080103002} \hfill \textbf{3(3-0-6)} \\ English II};
+\node[greenC] at (math1 -| t2) (math2) {\textbf{040203112} \hfill \textbf{3(3-0-6)} \\ Engineering \\ Mathematics II};
+\node[blueC, below=of math2] (linear) {\textbf{010123135} \hfill \textbf{3(3-0-6)} \\ Linear Algebra};
+\node[greenC, below=of linear] (circuits) {\textbf{010113138} \hfill \textbf{3(3-0-6)} \\ Circuits and Electronics};
+\node[greenC, below=of circuits] (circuitslab) {\textbf{010113139} \hfill \textbf{1(0-3-1)} \\ Circuits and Electronics \\ Laboratory};
+\node[greenC] at (phys1 -| t2) (phys2) {\textbf{040313007} \hfill \textbf{3(3-0-6)} \\ Physics II};
+\node[greenC] at (physlab1 -| t2) (physlab2) {\textbf{040313008} \hfill \textbf{1(0-2-1)} \\ Physics Laboratory II};
+
+% Footer Credits
+\node[draw, thick, below=0.5cm of physlab2] (c2) {20(17-7-37)};
+
+% --- SEMESTER 3 ---
+\node[blueC] at (algo -| t3) (softdev1) {\textbf{010123131} \hfill \textbf{3(0-6-3)} \\ Software Development \\ Practice I};
+\node[orangeC] at (eng2 -| t3) (gened2) {\textbf{xxxxxxxxx} \hfill \textbf{3(3-0-6)} \\ General Education \\ Elective Courses};
+\node[blueC] at (math2 -| t3) (discrete) {\textbf{010123133} \hfill \textbf{3(3-0-6)} \\ Discrete Mathematics};
+\node[blueC] at (linear -| t3) (signals) {\textbf{010123140} \hfill \textbf{3(3-0-6)} \\ Signals and Systems};
+\node[blueC] at (circuits -| t3) (logic) {\textbf{010123107} \hfill \textbf{3(3-0-6)} \\ Logic Design of Digital \\ Systems};
+\node[blueC] at (circuitslab -| t3) (logiclab) {\textbf{010123108} \hfill \textbf{1(0-3-1)} \\ Digital System Design \\ Laboratory};
+\node[blueC] at (phys2 -| t3) (stats) {\textbf{010123139} \hfill \textbf{3(3-0-6)} \\ Statistics Methods};
+
+% Footer Credits
+\node[draw, thick] at (stats |- c2) (c3) {19(15-9-34)};
+
+% --- SEMESTER 4 ---
+\node[orangeC] at (softdev1 -| t4) (gened3) {\textbf{xxxxxxxxx} \hfill \textbf{2(x-x-x)} \\ General Education \\ Elective Courses};
+\node[blueC] at (gened2 -| t4) (db) {\textbf{010123121} \hfill \textbf{3(3-0-6)} \\ Database Systems};
+\node[blueC] at (discrete -| t4) (os) {\textbf{010123117} \hfill \textbf{3(3-0-6)} \\ Operating Systems};
+\node[purpleC] at (signals -| t4) (sport) {\textbf{08xxxxxxx} \hfill \textbf{1(0-2-1)} \\ Sport and Recreation \\ Elective Course};
+\node[blueC] at (logic -| t4) (comorg) {\textbf{010123134} \hfill \textbf{3(3-0-6)} \\ Computer Organization};
+\node[blueC] at (logiclab -| t4) (comnet) {\textbf{010123118} \hfill \textbf{3(3-0-6)} \\ Computer Networks};
+\node[greenC] at (stats -| t4) (chem) {\textbf{040113001} \hfill \textbf{3(3-0-6)} \\ Chemistry for Engineers};
+\node[greenC, below=of chem] (chemlab) {\textbf{040113002} \hfill \textbf{1(0-3-1)} \\ Chemistry Laboratory \\ for Engineers};
+
+% Footer Credits
+\node[draw, thick] at (chemlab |- c2) (c4) {19(x-x-x)};
+
+% --- SEMESTER 5 ---
+\node[purpleC] at (gened3 -| t5) (innov) {\textbf{080203914} \hfill \textbf{3(3-0-6)} \\ Innovative \\ Technopreneurs};
+\node[blueC] at (db -| t5) (se) {\textbf{010123116} \hfill \textbf{3(3-0-6)} \\ Software Engineering};
+\node[blueC] at (os -| t5) (algo_analysis) {\textbf{010123136} \hfill \textbf{3(3-0-6)} \\ Analysis and Design of \\ Algorithms};
+\node[blueC] at (sport -| t5) (opt) {\textbf{010123141} \hfill \textbf{3(3-0-6)} \\ Optimization};
+\node[blueC] at (comorg -| t5) (embedded) {\textbf{010123119} \hfill \textbf{3(3-0-6)} \\ Embedded System \\ Design};
+\node[blueC] at (comnet -| t5) (netlab) {\textbf{010123128} \hfill \textbf{1(0-3-1)} \\ Computer Networks \\ Laboratory};
+\node[yellowC] at (chem -| t5) (spec_elec1) {\textbf{010123xxx} \hfill \textbf{3(x-x-x)} \\ Special Elective Courses};
+
+% Footer Credits
+\node[draw, thick] at (chemlab |- c2 -| spec_elec1) (c5) {19(x-x-x)};
+
+% --- SEMESTER 6 ---
+\node[blueC] at (innov -| t6) (softdev2) {\textbf{010123132} \hfill \textbf{3(0-6-3)} \\ Software Development \\ Practice II};
+\node[yellowC] at (se -| t6) (spec_elec2) {\textbf{010123xxx} \hfill \textbf{2(x-x-x)} \\ Special Elective Courses};
+\node[blueC] at (algo_analysis -| t6) (ai) {\textbf{010123213} \hfill \textbf{3(3-0-6)} \\ Artificial Intelligence};
+\node[blueC] at (opt -| t6) (hardware) {\textbf{010123145} \hfill \textbf{3(0-6-3)} \\ Computer Hardware \\ Development};
+\node[blueC] at (embedded -| t6) (embedded_lab) {\textbf{010123120} \hfill \textbf{1(0-3-1)} \\ Embedded System \\ Design Laboratory};
+\node[blueC] at (netlab -| t6) (cyber) {\textbf{010123143} \hfill \textbf{3(3-0-6)} \\ Cybersecurity};
+\node[orangeC] at (spec_elec1 -| t6) (gened4) {\textbf{xxxxxxxxx} \hfill \textbf{3(3-0-6)} \\ General Education \\ Elective Courses};
+
+% Footer Credits
+\node[draw, thick] at (chemlab |- c2 -| gened4) (c6) {18(x-x-x)};
+
+% --- SUMMER ---
+\node[whiteC] at (softdev2 -| summer) (intern) {\textbf{010123304} \hfill \textbf{(240 Hrs.)} \\ Internship};
+% Footer
+\node[draw, thick] at (chemlab |- c2 -| intern) (cSummer) {(240 Hrs.)};
+
+% --- SEMESTER 7 ---
+\node[greenC] at (softdev2 -| t7) (proj1) {\textbf{010113941} \hfill \textbf{3(0-6-3)} \\ Project I};
+\node[yellowC, below=of proj1] (spec_elec3) {\textbf{0101232xx} \hfill \textbf{3(x-x-x)} \\ Special Elective Courses};
+\node[greyC, below=of spec_elec3] (free1) {\textbf{xxxxxxxxx} \hfill \textbf{3(x-x-x)} \\ Free Elective Course};
+
+% Footer
+\node[draw, thick] at (chemlab |- c2 -| free1) (c7) {9(x-x-x)};
+
+% --- SEMESTER 8 ---
+\node[greenC] at (proj1 -| t8) (proj2) {\textbf{010113942} \hfill \textbf{3(0-6-3)} \\ Project II};
+\node[yellowC, below=of proj2] (spec_elec4) {\textbf{0101232xx} \hfill \textbf{3(x-x-x)} \\ Special Elective Courses};
+\node[greyC, below=of spec_elec4] (free2) {\textbf{xxxxxxxxx} \hfill \textbf{3(x-x-x)} \\ Free Elective Course};
+
+% Footer
+\node[draw, thick] at (chemlab |- c2 -| free2) (c8) {9(x-x-x)};
+
+% --- ARROWS / CONNECTIONS ---
+% T1 -> T2
+\draw[arrow] (comp_prog) -- (algo);
+\draw[arrow] (eng1) -- (eng2);
+\draw[arrow] (math1) -- (math2);
+\draw[arrow] (phys1) -- (phys2);
+\draw[arrow] (phys1.east) -- ++(1.5,0) |- (circuits.west);
+% Physics Labs usually co-req or pre-req, drawing generic lines
+\draw[dashedarrow] (phys1) -- (physlab1);
+\draw[dashedarrow] (phys2) -- (physlab2);
+
+% T2 -> T3
+\draw[arrow] (algo) -- (softdev1);
+\draw[arrow] (math2) -- (discrete);
+\draw[arrow] (circuits) -- (logic);
+\draw[arrow] (circuits.east) -- ++(1.5,0) |- (signals.west); 
+\draw[dashedarrow] (circuits) -- (circuitslab);
+\draw[arrow] (linear) -- (signals);
+
+% T3 -> T4
+\draw[arrow] (logic) -- (comorg);
+\draw[dashedarrow] (logic) -- (logiclab);
+
+% T4 -> T5
+\draw[arrow] (db) -- (se);
+\draw[arrow] (comorg) -- (embedded);
+\draw[arrow] (comnet) -- (netlab);
+\draw[arrow] (algo.north) -- ++(0,0.5) -| (algo_analysis.north); % Long arrow routed over top
+% Optimization usually needs Linear Algebra or Calc
+\draw[arrow] (linear.south) -- ++(0,-0.3) -| ($(opt.west) + (-0.2,0)$) -- (opt.west);
+
+% T5 -> T6
+\draw[arrow] (softdev1.south) -- ++(0,-0.3) -| ($(softdev2.west) + (-0.2,0)$) -- (softdev2.west);
+\draw[arrow] (embedded) -- (hardware);
+\draw[dashedarrow] (embedded) -- (embedded_lab);
+\draw[arrow] (comnet.south) -- ++(0,-0.3) -| ($(cyber.west) + (-0.2,0)$) -- (cyber.west);
+
+% Summer / Projects
+\draw[arrow] (softdev2) -- (intern);
+\draw[arrow] (intern) -- (proj1);
+\draw[arrow] (proj1) -- (proj2);
+
+% --- TITLE ---
+\node[above=1cm of t4, font=\bfseries\large, align=center] (title) {Curriculum Flowchart for Bachelor of Engineering Program\\in Computer Engineering (Regular Program)};
+
+% --- LEGEND ---
+\node[draw, dashed, thick, below=1cm of c7, anchor=west] (legend_line1) {};
+\node[right=0.2cm of legend_line1, font=\tiny] {Co-requisite / Concurrent};
+\node[draw, thick, below=0.5cm of legend_line1, anchor=west] (legend_line2) {};
+\node[right=0.2cm of legend_line2, font=\tiny] {Prerequisite};
+
+% Draw lines for legend
+\draw[dashedarrow] ($(legend_line1.west) + (-0.5,0)$) -- (legend_line1.west);
+\draw[arrow] ($(legend_line2.west) + (-0.5,0)$) -- (legend_line2.west);
+
+\end{tikzpicture}
+}
+\end{document}t
